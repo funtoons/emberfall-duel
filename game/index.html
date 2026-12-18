@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Duel — a lane card battler</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/cards.css">
+<link rel="stylesheet" href="css/table.css">
+<link rel="stylesheet" href="css/panels.css">
+<link rel="stylesheet" href="css/screens.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand"><span class="brand-flame">◆</span> EMBERFALL DUEL</div>
+    <div id="campaign-strip" aria-label="campaign progress"></div>
+    <div class="top-actions">
+      <button id="btn-help" class="chip-btn">How to play</button>
+      <button id="btn-sound" class="chip-btn">Sound: on</button>
+      <button id="btn-restart" class="chip-btn">Restart run</button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <aside id="left-panel">
+      <section class="panel" id="foe-panel"></section>
+      <section class="panel" id="combo-panel"></section>
+      <section class="panel" id="deck-panel"></section>
+    </aside>
+
+    <section id="table">
+      <div id="enemy-row" class="fighter-row"></div>
+      <div id="enemy-board" class="board-row"></div>
+      <div id="lane-divider"><span>LANES 1 · 2 · 3 · 4 · 5 — cards fight the card opposite</span></div>
+      <div id="player-board" class="board-row"></div>
+      <div id="player-row" class="fighter-row"></div>
+      <div id="hand"></div>
+      <div id="controls">
+        <div id="mana-orbs" aria-label="ember mana"></div>
+        <div id="hint">Pick a card, then pick a lane. Keys 1–6 select, Q–T play to a lane, Space ends turn.</div>
+        <button id="btn-end">END TURN ▶</button>
+      </div>
+    </section>
+
+    <aside id="right-panel">
+      <section class="panel" id="score-panel"></section>
+      <section class="panel" id="log-panel"><h3>DUEL LOG</h3><ol id="log"></ol></section>
+      <section class="panel" id="keyword-panel"></section>
+    </aside>
+  </main>
+
+  <div id="overlay" hidden></div>
+  <div id="fx-layer"></div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+/* Cards: suit colours and shapes, cost gem, power/health badges */
+.card {
+  position: relative; width: 118px; height: 158px; border-radius: 12px; flex: none;
+  border: 3px solid #0d0a14; color: #1c1428; cursor: pointer;
+  box-shadow: 0 6px 14px rgba(0,0,0,.55), inset 0 0 0 2px rgba(255,255,255,.35);
+  transition: transform .16s ease, box-shadow .16s ease;
+  display: flex; flex-direction: column; padding: 6px 7px;
+}
+.card.suit-ember { background: linear-gradient(165deg, #ffe3c2, #ffb27a 55%, #ff8a4d); }
+.card.suit-tide  { background: linear-gradient(165deg, #d9f4ff, #93d8f2 55%, #57b6dd); }
+.card.suit-thorn { background: linear-gradient(165deg, #eef7cf, #c2e58f 55%, #93c95e); }
+.card.suit-star  { background: linear-gradient(165deg, #f0e2ff, #cda8ff 55%, #a878e8); }
+.card .cost { position: absolute; top: -9px; left: -9px; width: 34px; height: 34px;
+  border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff3c9, var(--gold) 60%, #b57f1e);
+  border: 2px solid #5e3d08; display: grid; place-items: center;
+  font-size: 19px; font-weight: bold; color: #402a04; z-index: 2; }
+.card .suit-mark { position: absolute; top: 2px; right: 7px; font-size: 24px; line-height: 1; }
+.suit-ember .suit-mark { color: #c33d08; } .suit-tide .suit-mark { color: #0b5d7d; }
+.suit-thorn .suit-mark { color: #3d6b14; } .suit-star .suit-mark { color: #5b2a9e; }
+.card .art { height: 62px; border-radius: 8px; margin-top: 12px; display: grid; place-items: center;
+  font-size: 44px; background: rgba(20,12,32,.82); color: #fff; text-shadow: 0 0 14px currentColor; }
+.suit-ember .art { color: #ffb27a; } .suit-tide .art { color: #93d8f2; }
+.suit-thorn .art { color: #c2e58f; } .suit-star .art { color: #cda8ff; }
+.card .name { font-size: 14.5px; font-weight: bold; text-align: center; margin-top: 5px; line-height: 1.05; }
+.card .keyword { text-align: center; font-size: 11.5px; font-style: italic; color: #43335c; min-height: 14px; }
+.card .stats { margin-top: auto; display: flex; justify-content: space-between; align-items: center; }
+.card .power, .card .health { width: 34px; height: 34px; display: grid; place-items: center;
+  font-size: 19px; font-weight: bold; color: #fff; border: 2px solid rgba(0,0,0,.5); }
+.card .power { background: #b3372a; border-radius: 8px 8px 14px 8px; }
+.card .health { background: #2e7d4f; border-radius: 50%; }
+.card .health.hurt { background: #c0392b; }
+.card .power.buffed { background: #e67e22; box-shadow: 0 0 10px #ffb27a; }
+.card.small { width: 96px; height: 130px; }
+.card.small .art { height: 44px; font-size: 34px; margin-top: 10px; }
+.card.small .name { font-size: 12.5px; }
+.card.back { background: repeating-linear-gradient(45deg, #3a2456 0 10px, #2c1a44 10px 20px);
+  display: grid; place-items: center; color: var(--gold); font-size: 40px; cursor: default; }
+#hand .card:hover { transform: translateY(-14px) rotate(-1deg); }
+#hand .card.selected { transform: translateY(-20px); box-shadow: 0 0 0 3px var(--gold), 0 14px 22px rgba(0,0,0,.6); }
+#hand .card.unaffordable { filter: grayscale(.75) brightness(.72); }
+.card.dealt { animation: deal-in .45s cubic-bezier(.2,1.4,.4,1) backwards; }
+@keyframes deal-in { from { transform: translateY(70px) rotate(7deg); opacity: 0; } }
+.card.played { animation: play-in .4s cubic-bezier(.2,1.5,.4,1); }
+@keyframes play-in { from { transform: translateY(46px) scale(.7) rotate(-5deg); opacity: 0; } }
+.card.shake { animation: shake .35s; }
+@keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.card.dying { animation: die .5s forwards; }
+@keyframes die { to { transform: scale(.6) rotate(9deg); opacity: 0; filter: grayscale(1); } }

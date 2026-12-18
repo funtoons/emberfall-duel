@@ -1,0 +1,39 @@
+/* Emberfall Duel — page frame, palette, top bar */
+:root {
+  --ink: #f4ead8; --dim: #c9b896;
+  --bg0: #17101f; --bg1: #241631; --felt: #2e4a3a; --felt2: #24402f;
+  --gold: #f2c14e; --ember: #ff7a3c; --tide: #4fc3e8; --thorn: #8fd14f; --star: #c792ff;
+  --panel: rgba(24, 16, 36, .88); --line: rgba(242, 193, 78, .45);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: Georgia, 'Times New Roman', serif; color: var(--ink);
+  background:
+    radial-gradient(1100px 500px at 50% -10%, #4a2a5e 0%, transparent 60%),
+    radial-gradient(900px 600px at 85% 110%, #5e2a1e 0%, transparent 55%),
+    linear-gradient(180deg, var(--bg1), var(--bg0));
+  overflow: hidden; user-select: none;
+}
+#app { height: 100vh; display: flex; flex-direction: column; padding: 8px 12px; gap: 8px; }
+#topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { font-size: 26px; font-weight: bold; letter-spacing: 3px; color: var(--gold);
+  text-shadow: 0 2px 0 #6b3a12, 0 0 22px rgba(255, 122, 60, .55); white-space: nowrap; }
+.brand-flame { color: var(--ember); }
+#campaign-strip { display: flex; gap: 6px; align-items: center; }
+.camp-dot { width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--line);
+  display: grid; place-items: center; font-size: 14px; background: #2c1e3f; color: var(--dim); }
+.camp-dot.done { background: var(--gold); color: #3a2405; border-color: #fff2c9; }
+.camp-dot.now { border-color: var(--ember); color: #fff; box-shadow: 0 0 12px var(--ember); }
+.top-actions { display: flex; gap: 6px; }
+.chip-btn { font: inherit; font-size: 13px; color: var(--ink); background: #33234d;
+  border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+.chip-btn:hover { background: #453064; }
+#stage { flex: 1; display: grid; grid-template-columns: 228px 1fr 252px; gap: 10px; min-height: 0; }
+#fx-layer { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+.spark { position: absolute; width: 7px; height: 7px; border-radius: 50%;
+  animation: spark-fly .8s ease-out forwards; }
+@keyframes spark-fly { to { transform: translate(var(--dx), var(--dy)) scale(.2); opacity: 0; } }
+.float-num { position: absolute; font-size: 30px; font-weight: bold; color: #ffd9d9;
+  text-shadow: 0 2px 4px #000; animation: float-up 1s ease-out forwards; }
+@keyframes float-up { to { transform: translateY(-46px); opacity: 0; } }
